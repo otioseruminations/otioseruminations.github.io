@@ -1,0 +1,137 @@
+---
+title: "On Roman Aqueducts, the Friendship Paradox, and AI Safety Oversight"
+subtitle: "Why your friends have more friends than you, and why policymakers ought to care."
+date: 2026-12-05
+description: "Why your friends have more friends than you, and why policymakers ought to care."
+categories: [mathematics, research, AI governance]
+image: network_topologies.png
+---
+
+In AD 97, during the reign of Nerva, Sextus Julius Frontinus was entrusted with the administration of Rome's water supply. Of particular interest in his *De aquaeductu urbis Romae* (a rather nice treatise for those with an interest in the more mundane aspects of Roman administration) is the distinction he makes between the amount of water available to Rome and the distribution of said water amongst its inhabitants.
+
+In [§87](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Rodgers/2%2A%2A.html), Frontinus notes that the inhabitants of the Caelian and Aventine hills had hitherto depended upon a single aqueduct, the Aqua Claudia, with the unfortunate consequence that repairs to it could deprive both hills of water. One of the measures he describes is the provision of water to these areas from several aqueducts instead. Earlier, in [§77](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/2%2A.html), before enumerating the distribution of water in some detail, he rather amusingly remarks (in Bennett's translation): "Those who are satisfied with knowing the totals, may skip the details."
+
+But, of course, it is precisely some of these details that make the totals worth knowing. What good is an abundance of water in one part of Rome to the inhabitants of another if the infrastructure does not permit its conveyance there?
+
+A somewhat analogous problem arises in institutional governance. I recently undertook a small mathematical exercise concerning this problem in the context of AI safety evaluations, which, somewhat unexpectedly, led me to a rather nice connection between elementary queueing theory and the *friendship paradox* in network science.
+
+## I. How much oversight is enough?
+
+An important aspect of several proposals for the governance of frontier AI systems (cf. [Shevlane et al.](https://arxiv.org/abs/2305.15324) and [Anderljung et al.](https://arxiv.org/abs/2307.03718)) is the provision for evaluations of these systems in order to ascertain the risks associated with their deployment. There is, however, an institutional problem here which is distinct from the technical problem of designing a good evaluation: somebody has to conduct it, and there are limits to the number of evaluations that said institution can conduct in a given period of time.
+
+The [mission statement of the International Network of AI Safety Institutes](https://www.ised-isde.canada.ca/site/ised/en/international-network-ai-safety-institutes-mission-statement), published in November 2024, envisages (amongst other things) joint testing exercises and the sharing of evaluation results. Consider a hypothetical arrangement in which a number of such institutions refer evaluation requests to one another.
+
+Suppose that the system receives, on average, 30 evaluation requests per unit time and has the capacity to process 50. One might reasonably infer that there is considerable room for an increase in the demand for evaluations.
+
+Well, that depends. If a disproportionate number of requests are directed towards an institution which can process only a fraction of them, the remaining institutions may have little to do whilst the former accumulates an ever larger backlog. Hence, the question is not merely how much capacity we have, but how the structure of the referral network distributes work amongst the institutions possessing that capacity.
+
+## II. A brief digression concerning friendships
+
+Suppose that everybody in a social network is asked to nominate one of their friends, chosen uniformly at random. Would every individual receive the same expected number of nominations?
+
+Consider an individual with two friends, each of whom has twenty friends. Compare them with another individual with two friends, neither of whom has any other friends. The two individuals have the same number of friends, but their prospects of being nominated are quite different.
+
+In their 2021 paper, [*The friendship paradox in real and model networks*](https://arxiv.org/abs/2012.03991), George Cantwell, Alec Kirkley and Mark Newman introduce, in their treatment of the generalised friendship paradox, the following quantity associated with each node of a network:
+
+$$
+\kappa_i=\sum_{j=1}^{n}\frac{A_{ij}}{k_j},
+$$
+
+where $A$ is the adjacency matrix of the graph, $n$ the number of nodes, and $k_j$ the degree (i.e. the number of neighbours) of node $j$. We assume an undirected graph with no isolated nodes.
+
+One way to interpret $\kappa_i$ is precisely as the expected number of nominations received by individual $i$ in the exercise above. There is also a rather neat identity associated with this quantity (Eq. 7 of their paper):
+
+$$
+\sum_{i=1}^{n}\kappa_i
+=\sum_{j=1}^{n}\frac{1}{k_j}\sum_{i=1}^{n}A_{ij}
+=n.
+$$
+
+Which, intuitively, ought to be the case: there are $n$ nominations to distribute amongst $n$ individuals. Their distribution, however, depends upon the topology of the graph.
+
+Now, substitute institutions for individuals and evaluation requests for nominations. Suppose each institution generates requests according to an independent Poisson process of rate $\lambda$, referring each request to a uniformly chosen neighbour, which conducts the evaluation itself (there are no further referrals). By the splitting and superposition properties of Poisson processes, the rate at which institution $i$ receives requests is simply
+
+$$
+\lambda_i=\lambda\sum_{j=1}^{n}\frac{A_{ij}}{k_j}
+=\lambda\kappa_i.
+$$
+
+The nice thing here is that a quantity originally introduced for an altogether different purpose has acquired a very natural queueing-theoretic interpretation. In particular, it explains why two institutions with identical degrees need not receive remotely similar workloads.
+
+![Two degree-two institutions from the same Barabási–Albert graph. The former's neighbours have degrees 24 and 14, the latter's both have degree 3. Other referral edges are omitted.](same_degree.png){width=100%}
+
+In the example above, the latter institution receives nearly six times as much work as the former, despite having the very same number of referral partners. What matters is not merely who one's neighbours are, but how many alternatives they have.
+
+## III. Where the queues come in
+
+For the purposes of this exercise, let us assume that the time taken by institution $i$ to conduct an evaluation is exponentially distributed with rate $\mu_i$, and that it processes one evaluation at a time in order of arrival. We thus have an $M/M/1$ queue at each institution, for which the familiar stability condition and stationary mean sojourn time (inclusive of service) are
+
+$$
+\lambda\kappa_i<\mu_i,\qquad
+W_i=\frac{1}{\mu_i-\lambda\kappa_i}.
+$$
+
+If all institutions have the same service rate $\mu$, the ratio of aggregate demand to aggregate capacity is $\bar\rho=\lambda/\mu$. For *every* queue to be stable, however, we require
+
+$$
+\bar\rho<\frac{1}{\max_i\kappa_i}.
+$$
+
+Consider the extreme case of a star graph with $n$ nodes. Every peripheral institution directs all its requests to the central one, whilst the central institution distributes its requests amongst the $n-1$ peripheral institutions. Hence, $\kappa_{\mathrm{hub}}=n-1$, and the system ceases to admit a stationary regime at an aggregate utilisation of merely $1/(n-1)$.
+
+In a regular graph, by contrast, $\kappa_i=1$ for every node. The system can sustain any aggregate load strictly below unity.
+
+![The four 50-node graphs used in the experiments, at an aggregate utilisation of 60% under uniform service capacity. Burgundy denotes nonstationary queues. Node area increases logarithmically with the workload multiplier.](network_topologies.png){width=100%}
+
+I investigated four graph topologies, keeping the number of institutions fixed at 50. The following are the critical aggregate utilisations under uniform capacity:
+
+| Graph | Maximum $\kappa_i$ | Critical utilisation |
+|---|---:|---:|
+| 4-regular | 1.000 | 100.00% |
+| Erdős–Rényi | 2.393 | 41.79% |
+| Barabási–Albert | 9.579 | 10.44% |
+| Star | 49.000 | 2.04% |
+
+These numbers pertain to particular graph realisations (the star is deliberately extreme), rather than being universal properties of the corresponding random graph ensembles. The threshold itself is not part of the stable regime. I also simulated the arrival, referral and service of individual requests; the simulated request-weighted mean sojourn times differed from their theoretical counterparts by less than 1% in four stable validation runs.
+
+## IV. What ought we to optimize?
+
+Now, one may argue that assigning identical capacities to institutions receiving vastly different workloads is somewhat silly, and they'd have a point. Suppose, instead, that we are at liberty to redistribute a fixed service budget $B>n\lambda$ amongst the institutions. How ought we to do so?
+
+If our objective is to minimize the worst institutional mean sojourn time, we arrive at a particularly simple solution:
+
+$$
+\mu_i^{\ast}=\lambda\kappa_i+\frac{B-n\lambda}{n}.
+$$
+
+The intuition behind this is fairly straightforward. First allocate enough capacity to each institution to meet its expected workload. The remaining capacity ought to be distributed equally, since the smallest residual capacity cannot possibly exceed the average residual capacity (and equality is attained when all residual capacities are identical). The resulting stationary mean delay is $n/(B-n\lambda)$ at every institution.
+
+Notice, incidentally, that we have equalised *residual capacity*, not utilisation. This distinction matters. In the particular Barabási–Albert realisation above, at $B=50$ and $\lambda=0.6$, I obtain the following:
+
+| Allocation | Maximum utilisation | Mean delay across requests | Worst institutional mean delay |
+|---|---:|---:|---:|
+| Uniform | 574.74% | -- | -- |
+| Proportional to degree | 91.96% | 2.478 | 8.276 |
+| Equal residual capacity | 93.49% | 2.500 | 2.500 |
+
+![The same referral graph under three allocations of an identical service budget. Under the third allocation, every institution has a residual capacity of 0.4.](capacity_allocation.png){width=100%}
+
+A curious consequence is that an allocation which exhibits a *higher* maximum utilisation (and even a slightly higher mean delay across requests) can nonetheless be substantially better at mitigating the worst institutional delays. There is nothing paradoxical about this once we recall that $W_i=1/[\mu_i(1-\rho_i)]$, and that two institutions with similar utilisations need not have similar service rates.
+
+Nor is minimizing the worst mean delay necessarily the appropriate policy objective. In fact, [Kleinrock's classical square-root allocation](https://www.lk.cs.ucla.edu/data/files/Kleinrock/Some%20Results%20on%20the%20Design%20of%20Communication%20Nets.pdf) tells us that, if we wish instead to minimize the mean delay experienced by a randomly selected request, we ought to distribute the residual capacity in proportion to $\sqrt{\lambda_i}$ rather than equally. Here, the two objectives give us two different answers to the very same resource allocation problem. Which of the two is more desirable is not a question the mathematics alone can answer.
+
+## V. A few qualifications
+
+There are (at least) two reasons why one ought to be somewhat cautious about extrapolating these results to actual AI safety institutions. First, there is no a priori reason to expect that institutions will refer requests uniformly amongst their partners, or that a specialist's expertise in one domain can be readily transferred to another. Second, the rate at which evaluations are completed is not a complete descriptor of the quality of oversight. An institution which conducts many rather superficial evaluations might compare favourably with one which conducts considerably fewer, but more thorough, evaluations according to a metric concerned solely with throughput. Nor does the completion of an evaluation guarantee that anyone will act upon its findings.
+
+What I find interesting about the exercise, however, is that the underlying problem is hardly unique to AI governance. The same distinction between the generation, referral and processing of requests arises (with the appropriate qualifications) in judicial administration, patient referrals between hospitals, and a myriad of other institutional arrangements. The question is how much of the capacity at our disposal we can actually utilize, given the structure of the institutions amongst which it is distributed.
+
+There is also an alternative to reallocating capacity which I have not investigated here: changing the referral mechanism itself. Recall that Frontinus' remedy for the predicament of the Caelian and Aventine hills concerned their connections to the aqueducts, and not merely an increase in the amount of water flowing into Rome.
+
+The details matter.
+
+## Technical report and code
+
+The accompanying report, *Network-Induced Bottlenecks in Distributed AI Safety Oversight*, contains the mathematical formulation, the three propositions and their proofs, the numerical experiments (including additional checks over 200 random graphs), and a more detailed discussion of the relevant literature. It is a deliberately stylised mathematical case study, not an empirical assessment of existing AI governance institutions, and has not undergone peer review.
+
+[Read the technical report (PDF)](https://github.com/ImperatorAvrelianvs/ai-oversight-networks/blob/main/report.pdf) · [GitHub repository](https://github.com/ImperatorAvrelianvs/ai-oversight-networks) · [Reproduce the experiments in Colab](https://colab.research.google.com/github/ImperatorAvrelianvs/ai-oversight-networks/blob/main/oversight_networks.ipynb)
