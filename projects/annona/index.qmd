@@ -7,8 +7,7 @@ page-layout: full
 
 A study of how grain can be allocated across a network when no individual settlement knows the requirements of the entire system. Explore the four algorithm modes, select any settlement, or change a region's harvest and consumption to compute a new scenario.
 
-[Open the atlas in a separate tab](atlas.html){target="_blank" rel="noopener"} · [Read the accompanying article](methodology.qmd)
-
+[Open the atlas in a separate tab](atlas.html){target="_blank" rel="noopener"} · [Read the accompanying article](methodology.qmd) · [Source code and reproducible experiments](https://github.com/ImperatorAvrelianvs/annona)
 ```{=html}
 <div style="width:100%;max-width:1800px;margin:0 auto">
 <iframe id="annona-atlas" src="atlas.html" title="ANNONA interactive Roman grain logistics atlas" loading="lazy" style="width:100%;height:1100px;border:0;display:block;background:#f4ead8" allowfullscreen></iframe>
