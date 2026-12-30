@@ -3,7 +3,7 @@ title: "On the Virtue of Leaving Things Unfinished"
 date: 2026-11-27
 description: "A naval captain's complaint, two old algorithms, and the curious economics of counterfactual evaluation."
 categories: [mathematics, research, statistics, optimization]
-image: quickselect.gif
+image: false
 resources:
   - quickselect.gif
   - lazy_path.gif
