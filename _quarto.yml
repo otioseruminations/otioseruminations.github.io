@@ -4,6 +4,7 @@ project:
   resources:
     - home-light.png
     - roman-nights-3440.jpg
+    - roman-nights-v3.webp
     - projects/annona/atlas.html
     - projects/annona/preview.webp
 
@@ -29,8 +30,9 @@ website:
 format:
   html:
     theme:
-      light: cosmo
       dark: darkly
+      light: cosmo
+    respect-user-color-scheme: false
     toc: true
     html-math-method: mathjax
     css: styles.css

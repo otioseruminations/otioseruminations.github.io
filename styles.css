@@ -158,10 +158,17 @@ body.home-page.quarto-light {
 body.home-page.quarto-dark {
     background-image:
         linear-gradient(
-            rgba(8, 10, 16, 0.50),
-            rgba(8, 10, 16, 0.50)
+            rgba(8, 10, 16, 0.40),
+            rgba(8, 10, 16, 0.40)
         ),
-        url('roman-nights-3440.jpg');
+        url('roman-nights-v3.webp');
+}
+
+/* Keep the comet in view on narrower screens. */
+@media (max-aspect-ratio: 13/10) {
+    body.home-page.quarto-dark {
+        background-position: 70.5% center;
+    }
 }
 
 body.home-page #quarto-content,
