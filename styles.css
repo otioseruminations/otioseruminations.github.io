@@ -153,7 +153,7 @@ body.home-page.quarto-light {
         url('home-light.png');
 }
 
-/* Dark mode: Moonlit Ruins */
+/* Dark mode: Roman Nights */
 
 body.home-page.quarto-dark {
     background-image:
@@ -161,7 +161,7 @@ body.home-page.quarto-dark {
             rgba(8, 10, 16, 0.50),
             rgba(8, 10, 16, 0.50)
         ),
-        url('home-dark.png');
+        url('roman-nights-3440.jpg');
 }
 
 body.home-page #quarto-content,
