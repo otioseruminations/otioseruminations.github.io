@@ -279,3 +279,7 @@ body.essay-page .footnotes {
 .quarto-title-meta-heading {
     color: var(--site-ink) !important;
 }
+
+#listing-listing .thumbnail > a[href*="posts/batch-cdt/"] {
+    display: none;
+}
