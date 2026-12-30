@@ -3,7 +3,7 @@ project:
   type: website
   resources:
     - home-light.png
-    - home-dark.png
+    - roman-nights-3440.jpg
     - projects/annona/atlas.html
     - projects/annona/preview.webp
 
