@@ -169,6 +169,39 @@ body.home-page main {
     background-color: transparent;
 }
 
+/* Let the painting continue behind the navigation and copyright. */
+body.home-page #quarto-header .navbar {
+    background-color: transparent !important;
+    border-bottom: 0;
+}
+
+/* Keep the fixed menu legible when it overlaps the page text. */
+body.home-page #quarto-header.headroom--not-top,
+body.home-page #quarto-header:has(.navbar-collapse.show, .navbar-collapse.collapsing) {
+    background-color: rgba(var(--site-paper-rgb), 0.88);
+    backdrop-filter: blur(8px);
+}
+
+body.home-page .nav-footer {
+    background-color: transparent;
+    border-top: 0;
+    align-items: center;
+}
+
+body.home-page .nav-footer-center {
+    margin-block: 0;
+    min-height: 0;
+}
+
+body.home-page .nav-footer-center p {
+    font-size: inherit;
+}
+
+body.home-page #quarto-header .navbar,
+body.home-page .nav-footer {
+    text-shadow: 0 0 3px var(--site-paper), 0 0 8px var(--site-paper);
+}
+
 body.home-page .quarto-title-block .title {
     font-size: clamp(2.5rem, 4vw, 3.5rem);
 }
