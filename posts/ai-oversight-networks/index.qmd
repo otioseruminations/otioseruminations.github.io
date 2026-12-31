@@ -1,6 +1,5 @@
 ---
 title: "On Roman Aqueducts, the Friendship Paradox, and AI Safety Oversight"
-subtitle: "Why your friends have more friends than you, and why policymakers ought to care."
 date: 2026-12-05
 description: "Why your friends have more friends than you, and why policymakers ought to care."
 categories: [mathematics, research, AI governance]
